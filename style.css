@@ -1,4 +1,4 @@
-/* florianfouillet.com: one page, one stylesheet, no script, no outside request.
+/* florianfouillet.com: one stylesheet, one tiny script (theme.js, the light/dark switch), no outside request but the visit counter.
    The page hangs on one line, like devices on an industrial line topology: each section is a node on it.
    Shape carries meaning as well as colour (the head node is a ring, the others are dots). */
 
@@ -22,18 +22,34 @@
   color-scheme: dark;
 }
 
+/* v1.5: two themes. Dark is the night sky above; light is paper and ink, warm and quiet.
+   The visitor's system decides, unless they chose with the switch (theme.js keeps the choice). */
+
 @media (prefers-color-scheme: light) {
-  :root {
-    --ground: #EEF1F6;
-    --text: #14203A;
-    --soft: #2C3858;
-    --muted: #56607A;
-    --gold: #8A5A12;
-    --gold-hover: #6E4710;
-    --blue: #1F63A8;
-    --rule: #C8CFDC;
+  :root:not([data-theme="dark"]) {
+    --ground: #FBF8F2;
+    --text: #3A3029;
+    --soft: #564A40;
+    --muted: #776A5D;
+    --gold: #985F10;
+    --gold-hover: #6F450B;
+    --blue: #2E6AA6;
+    --rule: #E4DBCD;
+    --display: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
     color-scheme: light;
   }
+}
+:root[data-theme="light"] {
+  --ground: #FBF8F2;
+  --text: #3A3029;
+  --soft: #564A40;
+  --muted: #776A5D;
+  --gold: #985F10;
+  --gold-hover: #6F450B;
+  --blue: #2E6AA6;
+  --rule: #E4DBCD;
+  --display: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  color-scheme: light;
 }
 
 * { box-sizing: border-box; }
@@ -411,4 +427,50 @@ section:nth-of-type(10) .node { animation-delay: 1.7s; }
 @media (max-width: 64rem) {
   .toc { display: flex; align-items: center; gap: 1.2rem; }
   .toc .toc-back { flex: none; margin: 0; padding: 0.15rem 0.7rem; }
+}
+
+/* v1.5: the light/dark switch, a half-lit node in the top right corner. Hidden until theme.js runs. */
+
+.theme-toggle {
+  position: fixed;
+  top: 1.1rem;
+  right: 1.25rem;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: var(--ground);
+  color: var(--gold);
+  cursor: pointer;
+}
+.theme-toggle:hover { border-color: var(--gold); color: var(--gold-hover); }
+.theme-toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.theme-toggle[hidden] { display: none; }
+.theme-toggle svg { transition: transform 0.4s ease; }
+:root[data-theme="light"] .theme-toggle svg { transform: rotate(180deg); }
+@media (prefers-color-scheme: light) { :root:not([data-theme]) .theme-toggle svg { transform: rotate(180deg); } }
+
+/* Light: serif headings, like a page of notes; lighter weights */
+:root[data-theme="light"] h1, :root[data-theme="light"] h2 { font-weight: 300; word-spacing: normal; }
+:root[data-theme="light"] .toc, :root[data-theme="light"] .toc .toc-name, :root[data-theme="light"] .people dt, :root[data-theme="light"] .project h3 { word-spacing: normal; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) h1, :root:not([data-theme="dark"]) h2 { font-weight: 300; word-spacing: normal; }
+  :root:not([data-theme="dark"]) .toc, :root:not([data-theme="dark"]) .toc .toc-name, :root:not([data-theme="dark"]) .people dt, :root:not([data-theme="dark"]) .project h3 { word-spacing: normal; }
+}
+
+@media (max-width: 64rem) {
+  .theme-toggle { top: 0.4rem; right: 0.9rem; width: 2rem; height: 2rem; }
+  .toc {
+    padding-right: 3.4rem;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 4.4rem), transparent calc(100% - 3rem));
+    mask-image: linear-gradient(to right, #000 calc(100% - 4.4rem), transparent calc(100% - 3rem));
+  }
+}
+@media (max-width: 40rem) {
+  .theme-toggle { right: 0.6rem; }
+  .toc { padding-right: 3rem; }
 }

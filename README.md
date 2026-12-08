@@ -1,6 +1,6 @@
 # fouillet-site
 
-The source of [florianfouillet.com](https://florianfouillet.com), Florian Fouillet's personal site: one page of HTML and CSS with self-hosted fonts. No build step, and one script: Cloudflare Web Analytics' beacon, which counts visits without cookies (its token is public, in the page). No other outside request. Cloudflare Pages serves this folder as it is, from `main`, with the headers in `_headers`, whose content-security policy allows that beacon and nothing else.
+The source of [florianfouillet.com](https://florianfouillet.com), Florian Fouillet's personal site: one page of HTML and CSS with self-hosted fonts. No build step, and two scripts: the site's own `theme.js`, the light/dark switch (it keeps the visitor's choice in `localStorage`, on their device only), and Cloudflare Web Analytics' beacon, which counts visits without cookies (its token is public, in the page). No other outside request. Cloudflare Pages serves this folder as it is, from `main`, with the headers in `_headers`, whose content-security policy allows the site's own scripts and that beacon, and nothing else.
 
 ## Preview
 
