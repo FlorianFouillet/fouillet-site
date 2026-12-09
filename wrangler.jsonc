@@ -1,8 +1,11 @@
 // Cloudflare Worker "fouillet-site": serves the built site, dist/, as static assets (with dist/_headers).
-// Cloudflare's build runs "npm ci && npm run build", then "npx wrangler deploy", which reads this file.
+// Cloudflare's build installs the dependencies, which builds dist/ (the "prepare" script in package.json), then runs
+// "npx wrangler deploy" on main or "npx wrangler preview" on any other branch; both read this file.
 {
   "name": "fouillet-site",
   "compatibility_date": "2026-11-03",
   "assets": { "directory": "./dist" },
-  "preview_urls": true
+  "preview_urls": true,
+  // Worker Previews (branch builds, "npx wrangler preview") need this block; empty: previews use the settings above.
+  "previews": {}
 }
