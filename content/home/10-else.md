@@ -5,6 +5,6 @@
 id: else
 ---
 
-## Beyond work
+## Beyond Technology
 
-Music first: guitar, bass, piano, saxophone and some sound engineering. Then basketball, rugby, volleyball and scuba diving, history and other cultures, science fiction, and Tolkien.
+A lot of music: guitar, bass, piano, saxophone, sound engineering. Coupled with a lot of sports: basketball, soccer, volleyball, squash, rugby, scuba diving. And a pinch of history, science fiction, Fantasy (Tolkien), ...
