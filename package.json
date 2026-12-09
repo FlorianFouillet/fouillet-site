@@ -1,0 +1,12 @@
+{
+  "name": "fouillet-site",
+  "private": true,
+  "type": "module",
+  "description": "Builds florianfouillet.com from content/ and templates/ into dist/.",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "markdown-it": "15.0.3"
+  }
+}

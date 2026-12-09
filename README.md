@@ -1,14 +1,21 @@
 # fouillet-site
 
-The source of [florianfouillet.com](https://florianfouillet.com), Florian Fouillet's personal site: one page of HTML and CSS with self-hosted fonts. No build step, and two scripts: the site's own `theme.js`, the light/dark switch (it keeps the visitor's choice in `localStorage`, on their device only), and Cloudflare Web Analytics' beacon, which counts visits without cookies (its token is public, in the page). No other outside request. Cloudflare Pages serves this folder as it is, from `main`, with the headers in `_headers`, whose content-security policy allows the site's own scripts and that beacon, and nothing else.
+The source of [florianfouillet.com](https://florianfouillet.com), Florian Fouillet's personal site: three pages of HTML and CSS with self-hosted fonts.
 
-## Preview
+- **The text** lives in `content/`, in Markdown, one file per section; `content/README.md` says which file is which and what Markdown it takes.
+- **The markup** around it lives in `templates/` (page shell, heads, footers, the map figure); `build.mjs` turns both into the site, in `dist/`, and copies the static files (`style.css`, `theme.js`, fonts, images, `_headers`, `robots.txt`) next to them. Only `dist/` is served. The build fails, naming the file and line, on raw HTML, a missing or unexpected file, a missing field, or an inside link that points nowhere; it sets links to other sites to open in a new tab.
+- **Two scripts** run on the site: its own `theme.js`, the light/dark switch (it keeps the visitor's choice in `localStorage`, on their device only), and Cloudflare Web Analytics' beacon, which counts visits without cookies (its token is public, in the page). No other outside request.
+- **Hosting:** a Cloudflare Worker with static assets (`wrangler.jsonc`), deployed by Cloudflare's build on every push to `main`: `npm ci && npm run build`, then `npx wrangler deploy`. The headers in `_headers` carry a content-security policy that allows the site's own scripts and that beacon, and nothing else.
+
+## Build and preview
 
 ```sh
-python3 -m http.server
+npm ci
+npm run build
+cd dist && python3 -m http.server
 ```
 
-Then open <http://localhost:8000>. The headers in `_headers` apply on Cloudflare Pages only.
+Then open <http://localhost:8000>. The headers in `_headers` apply on Cloudflare only.
 
 ## Licence
 
